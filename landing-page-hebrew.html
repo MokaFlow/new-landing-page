@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>העסק שלכם, מגובה בכישרון אמיתי</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&family=Noto+Serif+Hebrew:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --charcoal: #1a1a1a;
+        --slate: #4a4a4a;
+        --accent: #0047ab;
+        --surface: #ffffff;
+        --surface-soft: #f7f8fa;
+        --border-soft: #e8ebf0;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--surface);
+        color: var(--charcoal);
+        font-family: "Assistant", Arial, sans-serif;
+        line-height: 1.7;
+      }
+
+      .page {
+        dir: rtl;
+      }
+
+      .container {
+        width: min(1120px, 92%);
+        margin: 0 auto;
+      }
+
+      .hero {
+        padding: 6.5rem 0 5rem;
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        font-family: "Noto Serif Hebrew", Georgia, serif;
+        letter-spacing: -0.01em;
+      }
+
+      h1 {
+        font-size: clamp(2.1rem, 4vw, 3.5rem);
+        line-height: 1.25;
+        font-weight: 600;
+        max-width: 15ch;
+      }
+
+      .accent-strong {
+        color: var(--accent);
+        font-weight: 800;
+      }
+
+      .hero-subheadline {
+        margin-top: 1.35rem;
+        color: var(--slate);
+        font-size: clamp(1.05rem, 1.9vw, 1.32rem);
+        max-width: 68ch;
+      }
+
+      .primary-cta {
+        margin-top: 2rem;
+        border: 0;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #fff;
+        font-family: "Assistant", Arial, sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        padding: 0.9rem 1.7rem;
+        cursor: pointer;
+        transition: transform 0.22s ease, box-shadow 0.22s ease,
+          background-color 0.22s ease;
+        box-shadow: 0 10px 24px rgba(0, 71, 171, 0.22);
+      }
+
+      .primary-cta:hover,
+      .primary-cta:focus-visible {
+        background: #003c92;
+        transform: translateY(-1px);
+        box-shadow: 0 14px 30px rgba(0, 71, 171, 0.28);
+        outline: none;
+      }
+
+      .pillars {
+        padding: 2.4rem 0 5.3rem;
+      }
+
+      .pillars-grid {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .pillar {
+        border: 1px solid var(--border-soft);
+        border-radius: 18px;
+        padding: 1.5rem;
+        background: var(--surface-soft);
+        min-height: 210px;
+      }
+
+      .pillar h3 {
+        font-size: 1.22rem;
+        margin-bottom: 0.65rem;
+      }
+
+      .pillar p {
+        margin: 0;
+        color: var(--slate);
+        font-size: 1.02rem;
+      }
+
+      .survey {
+        padding: 0 0 6rem;
+      }
+
+      .survey-panel {
+        background: #fff;
+        border: 1px solid var(--border-soft);
+        border-radius: 24px;
+        padding: clamp(1.25rem, 4vw, 2.2rem);
+        box-shadow: 0 14px 40px rgba(26, 26, 26, 0.05);
+      }
+
+      h2 {
+        font-size: clamp(1.55rem, 3vw, 2.2rem);
+        margin-bottom: 1.3rem;
+      }
+
+      form {
+        display: grid;
+        gap: 1rem;
+      }
+
+      label {
+        display: block;
+        color: var(--charcoal);
+        font-weight: 600;
+        margin-bottom: 0.38rem;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        border: 1px solid #d2d7e0;
+        border-radius: 12px;
+        padding: 0.85rem 0.95rem;
+        font-family: "Assistant", Arial, sans-serif;
+        font-size: 1rem;
+        color: var(--charcoal);
+        background: #fff;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      input::placeholder,
+      textarea::placeholder {
+        color: #8a8f98;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(0, 71, 171, 0.15);
+        outline: none;
+      }
+
+      textarea {
+        min-height: 130px;
+        resize: vertical;
+      }
+
+      .submit-btn {
+        margin-top: 0.35rem;
+        justify-self: start;
+      }
+
+      .footnote {
+        margin-top: 0.9rem;
+        color: var(--slate);
+        font-size: 0.93rem;
+      }
+
+      @media (max-width: 900px) {
+        .hero {
+          padding: 4.8rem 0 3.8rem;
+        }
+
+        .pillars-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .pillar {
+          min-height: auto;
+        }
+      }
+
+      @media (max-width: 620px) {
+        .container {
+          width: min(96%, 1120px);
+        }
+
+        .primary-cta,
+        .submit-btn {
+          width: 100%;
+          text-align: center;
+        }
+
+        .survey {
+          padding-bottom: 4.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page" dir="rtl">
+      <section class="hero">
+        <div class="container">
+          <h1>
+            העסק שלכם, מגובה בכישרון
+            <span class="accent-strong">אמיתי</span>
+          </h1>
+          <p class="hero-subheadline">
+            גישה לסטודנטים המצטיינים ביותר למשימות פיתוח, אוטומציה ודיגיטל. בלי
+            בירוקרטיה, עם חוזים מוסדרים ותשלום מאובטח.
+          </p>
+          <button class="primary-cta" type="button" data-scroll-target="#survey-form">
+            לבדיקת התאמה לפרויקט שלי
+          </button>
+        </div>
+      </section>
+
+      <section class="pillars">
+        <div class="container">
+          <div class="pillars-grid">
+            <article class="pillar">
+              <h3>איכות ללא פשרות</h3>
+              <p>רק 5% מהסטודנטים המובילים עוברים את הסינון שלנו.</p>
+            </article>
+            <article class="pillar">
+              <h3>בירוקרטיה? לא אצלנו</h3>
+              <p>אנחנו דואגים לקניין רוחני (IP), חוזים וחשבוניות.</p>
+            </article>
+            <article class="pillar">
+              <h3>ביטחון מלא (Escrow)</h3>
+              <p>התשלום משוחרר רק לאחר אישור המשימה על ידך.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="survey" id="survey-form">
+        <div class="container">
+          <div class="survey-panel">
+            <h2>הצטרפו לרשימת ההמתנה וספרו לנו מה אתם צריכים</h2>
+            <form action="#" method="post">
+              <div>
+                <label for="fullName">שם מלא</label>
+                <input id="fullName" name="fullName" type="text" required />
+              </div>
+              <div>
+                <label for="businessName">שם העסק</label>
+                <input id="businessName" name="businessName" type="text" required />
+              </div>
+              <div>
+                <label for="businessEmail">אימייל עסקי</label>
+                <input id="businessEmail" name="businessEmail" type="email" required />
+              </div>
+              <div>
+                <label for="businessType">מה מתאר אותך הכי טוב?</label>
+                <select id="businessType" name="businessType" required>
+                  <option value="" disabled selected>בחרו אפשרות</option>
+                  <option value="startup">סטארטאפ</option>
+                  <option value="small-business">עסק קטן</option>
+                  <option value="freelancer">עצמאי</option>
+                </select>
+              </div>
+              <div>
+                <label for="openQuestion"
+                  >מהי המשימה הטכנולוגית שמעכבת אתכם כרגע? (למשל: אוטומציה של
+                  מכירות, תיקון באגים באתר, בניית דשבורד)</label
+                >
+                <textarea id="openQuestion" name="openQuestion" required></textarea>
+              </div>
+              <button class="primary-cta submit-btn" type="submit">
+                אני רוצה להצטרף
+              </button>
+            </form>
+            <p class="footnote">פרטיכם נשמרים באופן מאובטח ומשמשים להתאמה בלבד.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const scrollButton = document.querySelector("[data-scroll-target]");
+      scrollButton?.addEventListener("click", () => {
+        const target = document.querySelector(scrollButton.dataset.scrollTarget);
+        target?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    </script>
+  </body>
+</html>
